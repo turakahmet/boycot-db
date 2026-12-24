@@ -2638,6 +2638,14 @@
         "barkodNo": "8690799",
         "urunTip": "GIDA",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/metinhelva.jpg"
+    },
+    {
+        "urunAdi": "Türe Yumurta",
+        "urunAciklamasi": "Türe Yumurta, Gıda kategorisinde önerilen bir markadır.",
+        "ulke": "TR",
+        "barkodNo": "8696065",
+        "urunTip": "GIDA",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/tureyumurta.jpg"
     }
 	
 ]
