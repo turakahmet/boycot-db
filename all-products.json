@@ -2638,6 +2638,14 @@
         "barkodNo": "8690799",
         "urunTip": "GIDA",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/metinhelva.jpg"
+    },
+    {
+        "urunAdi": "Wellmax",
+        "urunAciklamasi": "Wellmax, Temizlik kategorisinde önerilen bir markadır.",
+        "ulke": "TR",
+        "barkodNo": "8694732",
+        "urunTip": "TEMIZLIK",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/wellmax.jpg"
     }
 	
 ]
