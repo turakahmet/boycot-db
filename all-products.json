@@ -2638,6 +2638,14 @@
         "barkodNo": "8690799",
         "urunTip": "GIDA",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/metinhelva.jpg"
+    },
+    {
+        "urunAdi": "Macromax",
+        "urunAciklamasi": "Macromax, Temizlik kategorisinde önerilen bir markadır.",
+        "ulke": "TR",
+        "barkodNo": "8681893",
+        "urunTip": "TEMIZLIK",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/macromax.jpg"
     }
 	
 ]
