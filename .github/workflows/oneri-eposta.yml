@@ -1,0 +1,55 @@
+name: Öneri e-postası
+
+# Form ya da uygulamadan gelen öneri PR'ı (katki/...) açılınca e-posta gönderir.
+# Adresler ve Gmail uygulama şifresi yalnızca Actions secrets'ta durur:
+#   MAIL_USER (gönderen Gmail adresi), MAIL_PASSWORD (uygulama şifresi), MAIL_TO (alıcı)
+# Elle çalıştırmak (Actions > Öneri e-postası > Run workflow) deneme postası gönderir.
+#
+# Güvenlik: pull_request_target bu dosyayı main'den çalıştırır ve PR kodunu indirmez.
+# PR başlığı güvenilmeyen metindir; betiğe yalnızca ortam değişkeniyle verilir.
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  gonder:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (startsWith(github.event.pull_request.head.ref, 'katki/') &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: E-posta gönder
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          BASLIK: ${{ github.event.pull_request.title || 'Deneme postası' }}
+          LINK: ${{ github.event.pull_request.html_url || format('{0}/{1}/actions', github.server_url, github.repository) }}
+        run: |
+          python3 -I - <<'PY'
+          import os, smtplib, sys
+          from email.message import EmailMessage
+
+          eksik = [k for k in ("MAIL_USER", "MAIL_PASSWORD", "MAIL_TO") if not os.environ.get(k)]
+          if eksik:
+              print("::error::Eksik secret: " + ", ".join(eksik))
+              sys.exit(1)
+
+          baslik = " ".join(os.environ["BASLIK"].split())[:150]
+          posta = EmailMessage()
+          posta["Subject"] = "Yerli Tüket: " + baslik
+          posta["From"] = os.environ["MAIL_USER"]
+          posta["To"] = os.environ["MAIL_TO"]
+          posta.set_content(baslik + "\n\nİncelemek için: " + os.environ["LINK"] + "\n")
+
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
+              smtp.login(os.environ["MAIL_USER"], os.environ["MAIL_PASSWORD"].replace(" ", ""))
+              smtp.send_message(posta)
+          print("E-posta gönderildi.")
+          PY
