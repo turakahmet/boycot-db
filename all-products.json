@@ -2640,8 +2640,24 @@
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/metinhelva.jpg"
     },
     {
+        "urunAdi": "Wellnax",
+        "urunAciklamasi": "Wellnax, 2016 yılında kurulan ve Balıkçı Kimya San. ve Tic. Ltd. Şti. bünyesinde üretilen ev bakım markasıdır. WC blok ile oda, oto ve dolap kokuları gibi temizlik ve koku ürünleri sunar.",
+        "ulke": "TR",
+        "barkodNo": "8694732",
+        "urunTip": "TEMIZLIK",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/wellnax.jpg"
+    },
+    {
+        "urunAdi": "Ece",
+        "urunAciklamasi": "Ece, temeli 1976 yılında Ankara'da atılan Yeniçağ Gıda Sanayi ve Ticaret A.Ş.'nin markasıdır. Manisa Akhisar'daki tesisinde sofralık zeytin ve zeytin ürünleri üretir; zeytinyağı ve sos gibi mutfak ürünleri de sunar.",
+        "ulke": "TR",
+        "barkodNo": "8690738",
+        "urunTip": "GIDA",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/ece.jpg"
+    },
+    {
         "urunAdi": "Türe Yumurta",
-        "urunAciklamasi": "Türe Yumurta, Gıda kategorisinde önerilen bir markadır.",
+        "urunAciklamasi": "Türe Yumurta, 1969 yılında yumurta ticaretiyle işe başlayan ve 1985'te Ankara'nın Çubuk ilçesinde üretime geçen Türe Gıda'nın markasıdır. Çubuk ve Kalecik'teki tesislerinde yumurta üretir.",
         "ulke": "TR",
         "barkodNo": "8696065",
         "urunTip": "GIDA",

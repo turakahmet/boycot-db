@@ -5,11 +5,12 @@ name: Öneri e-postası
 #   MAIL_USER (gönderen Gmail adresi), MAIL_PASSWORD (uygulama şifresi), MAIL_TO (alıcı)
 # Elle çalıştırmak (Actions > Öneri e-postası > Run workflow) deneme postası gönderir.
 #
-# Güvenlik: pull_request_target bu dosyayı main'den çalıştırır ve PR kodunu indirmez.
+# Güvenlik: secrets yalnızca bu depodaki dallardan açılan PR'larda verilir (fork'lar alamaz); PR kodu indirilmez.
+# pull_request_target kullanılmaz: GitHub herkese açık depolarda bu tetikleyiciyi varsayılan olarak engeller.
 # PR başlığı güvenilmeyen metindir; betiğe yalnızca ortam değişkeniyle verilir.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened]
   workflow_dispatch:
 
