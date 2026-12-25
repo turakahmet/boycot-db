@@ -2640,11 +2640,51 @@
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/metinhelva.jpg"
     },
     {
+        "urunAdi": "Wellnax",
+        "urunAciklamasi": "Wellnax, 2016 yılında kurulan ve Balıkçı Kimya San. ve Tic. Ltd. Şti. bünyesinde üretilen ev bakım markasıdır. WC blok ile oda, oto ve dolap kokuları gibi temizlik ve koku ürünleri sunar.",
+        "ulke": "TR",
+        "barkodNo": "8694732",
+        "urunTip": "TEMIZLIK",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/wellnax.jpg"
+    },
+    {
+        "urunAdi": "Ece",
+        "urunAciklamasi": "Ece, temeli 1976 yılında Ankara'da atılan Yeniçağ Gıda Sanayi ve Ticaret A.Ş.'nin markasıdır. Manisa Akhisar'daki tesisinde sofralık zeytin ve zeytin ürünleri üretir; zeytinyağı ve sos gibi mutfak ürünleri de sunar.",
+        "ulke": "TR",
+        "barkodNo": "8690738",
+        "urunTip": "GIDA",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/ece.jpg"
+    },
+    {
+        "urunAdi": "Türe Yumurta",
+        "urunAciklamasi": "Türe Yumurta, 1969 yılında yumurta ticaretiyle işe başlayan ve 1985'te Ankara'nın Çubuk ilçesinde üretime geçen Türe Gıda'nın markasıdır. Çubuk ve Kalecik'teki tesislerinde yumurta üretir.",
+        "ulke": "TR",
+        "barkodNo": "8696065",
+        "urunTip": "GIDA",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/tureyumurta.jpg"
+    },
+    {
+        "urunAdi": "Ergüven",
+        "urunAciklamasi": "Ergüven, Antalya'nın Korkuteli ilçesinde süt ve süt ürünleri üreten bir markadır. Kaşar peyniri ve beyaz peynir çeşitleri sunar.",
+        "ulke": "TR",
+        "barkodNo": "8694640",
+        "urunTip": "GIDA",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/erguven.jpg"
+    },
+    {
+        "urunAdi": "Macromax",
+        "urunAciklamasi": "Macromax, Ersofer Temizlik Tüketim Ürünleri'ne ait temizlik ve ev bakım markasıdır. Adana'daki fabrikasında üretim yapar, merkez ofisi İstanbul'dadır. Temizlik bezi, sünger, ovma teli, mop ve çöp torbası gibi ürünler sunar.",
+        "ulke": "TR",
+        "barkodNo": "8681893",
+        "urunTip": "TEMIZLIK",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/macromax.jpg"
+    },
+    {
         "urunAdi": "Sera",
-        "urunAciklamasi": "Sera, Temizlik kategorisinde önerilen bir markadır.",
+        "urunAciklamasi": "Sera, 1993 yılında streç film üretimine başlayan ve 2017'den itibaren Yıldız Holding şirketi Polinas Plastik'e ait olan markadır. Streç film, alüminyum folyo, pişirme kağıdı ve çöp poşeti gibi mutfak ürünleri sunar.",
         "ulke": "TR",
         "barkodNo": "8690718",
-        "urunTip": "TEMIZLIK",
+        "urunTip": "MUTFAK_URUNU",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/sera.jpg"
     }
 	
