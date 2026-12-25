@@ -2678,6 +2678,14 @@
         "barkodNo": "8681893",
         "urunTip": "TEMIZLIK",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/macromax.jpg"
+    },
+    {
+        "urunAdi": "Sera",
+        "urunAciklamasi": "Sera, 1993 yılında streç film üretimine başlayan ve 2017'den itibaren Yıldız Holding şirketi Polinas Plastik'e ait olan markadır. Streç film, alüminyum folyo, pişirme kağıdı ve çöp poşeti gibi mutfak ürünleri sunar.",
+        "ulke": "TR",
+        "barkodNo": "8690718",
+        "urunTip": "MUTFAK_URUNU",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/sera.jpg"
     }
 	
 ]
