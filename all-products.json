@@ -2654,6 +2654,14 @@
         "barkodNo": "8690738",
         "urunTip": "GIDA",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/ece.jpg"
+    },
+    {
+        "urunAdi": "Türe Yumurta",
+        "urunAciklamasi": "Türe Yumurta, 1969 yılında yumurta ticaretiyle işe başlayan ve 1985'te Ankara'nın Çubuk ilçesinde üretime geçen Türe Gıda'nın markasıdır. Çubuk ve Kalecik'teki tesislerinde yumurta üretir.",
+        "ulke": "TR",
+        "barkodNo": "8696065",
+        "urunTip": "GIDA",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/tureyumurta.jpg"
     }
 	
 ]
