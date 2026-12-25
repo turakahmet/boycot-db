@@ -2702,6 +2702,14 @@
         "barkodNo": "8690178",
         "urunTip": "GIDA",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/hayfene.jpg"
+    },
+    {
+        "urunAdi": "Test Brand",
+        "urunAciklamasi": "Sample local product - Test Brand, Clothes kategorisinde önerilen bir markadır.",
+        "ulke": "TR",
+        "barkodNo": "",
+        "urunTip": "GIYIM",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/testbrand.jpg"
     }
 	
 ]
