@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -30,9 +30,11 @@ jobs:
       # Doğrulayıcı, PR'daki değil TABAN (main) sürümünden çalıştırılır;
       # böylece bir PR doğrulayıcıyı değiştirerek kontrolü atlatamaz.
       - name: Doğrulayıcıyı hazırla
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          # Taban, birleştirme commit'inin ilk ebeveyni (main'in güncel hali): böylece main ilerleyince
+          # açık PR'lar, main'deki değişiklikler PR'a aitmiş gibi görünüp hata vermez.
+          BASE_SHA=""
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then BASE_SHA=$(git rev-parse HEAD^1); fi
           if [ -n "$BASE_SHA" ] && git cat-file -e "$BASE_SHA:.github/scripts/urun_dogrula.py" 2>/dev/null; then
             git show "$BASE_SHA:.github/scripts/urun_dogrula.py" > "$RUNNER_TEMP/urun_dogrula.py"
           else
@@ -41,9 +43,10 @@ jobs:
 
       - name: Doğrula
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_REF: ${{ github.head_ref }}
         run: |
+          BASE_SHA=""
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then BASE_SHA=$(git rev-parse HEAD^1); fi
           if [ -n "$BASE_SHA" ]; then
             python3 -I "$RUNNER_TEMP/urun_dogrula.py" --base "$BASE_SHA" --head-ref "$HEAD_REF"
           else
