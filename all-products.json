@@ -2646,6 +2646,14 @@
         "barkodNo": "8694732",
         "urunTip": "TEMIZLIK",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/wellnax.jpg"
+    },
+    {
+        "urunAdi": "Ece",
+        "urunAciklamasi": "Ece, temeli 1976 yılında Ankara'da atılan Yeniçağ Gıda Sanayi ve Ticaret A.Ş.'nin markasıdır. Manisa Akhisar'daki tesisinde sofralık zeytin ve zeytin ürünleri üretir; zeytinyağı ve sos gibi mutfak ürünleri de sunar.",
+        "ulke": "TR",
+        "barkodNo": "8690738",
+        "urunTip": "GIDA",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/ece.jpg"
     }
 	
 ]
