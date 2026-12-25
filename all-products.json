@@ -2670,6 +2670,14 @@
         "barkodNo": "8694640",
         "urunTip": "GIDA",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/erguven.jpg"
+    },
+    {
+        "urunAdi": "Macromax",
+        "urunAciklamasi": "Macromax, Ersofer Temizlik Tüketim Ürünleri'ne ait temizlik ve ev bakım markasıdır. Adana'daki fabrikasında üretim yapar, merkez ofisi İstanbul'dadır. Temizlik bezi, sünger, ovma teli, mop ve çöp torbası gibi ürünler sunar.",
+        "ulke": "TR",
+        "barkodNo": "8681893",
+        "urunTip": "TEMIZLIK",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/macromax.jpg"
     }
 	
 ]
