@@ -2686,6 +2686,14 @@
         "barkodNo": "8690718",
         "urunTip": "MUTFAK_URUNU",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/sera.jpg"
+    },
+    {
+        "urunAdi": "Hes",
+        "urunAciklamasi": "Hes, Kayseri Organize Sanayi Bölgesi'ndeki Moher Kimya'nın temizlik markasıdır. Toz ve sıvı deterjan, yumuşatıcı, bulaşık deterjanı ve sıvı sabun gibi ürünler sunar.",
+        "ulke": "TR",
+        "barkodNo": "8680400",
+        "urunTip": "TEMIZLIK",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/hes.jpg"
     }
 	
 ]
