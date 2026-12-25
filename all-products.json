@@ -2694,6 +2694,14 @@
         "barkodNo": "8680400",
         "urunTip": "TEMIZLIK",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/hes.jpg"
+    },
+    {
+        "urunAdi": "Hayfene",
+        "urunAciklamasi": "Hayfene, kökeni 1886 yılına uzanan ve Ucuzcular adıyla bilinen aile işletmesinin İstanbul merkezli gıda markasıdır. Baharat, bitki çayı, bitkisel yağ, sos, kuruyemiş ve kuru meyve ürünleri sunar.",
+        "ulke": "TR",
+        "barkodNo": "8690178",
+        "urunTip": "GIDA",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/hayfene.jpg"
     }
 	
 ]
