@@ -2662,6 +2662,14 @@
         "barkodNo": "8696065",
         "urunTip": "GIDA",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/tureyumurta.jpg"
+    },
+    {
+        "urunAdi": "Ergüven",
+        "urunAciklamasi": "Ergüven, Antalya'nın Korkuteli ilçesinde süt ve süt ürünleri üreten bir markadır. Kaşar peyniri ve beyaz peynir çeşitleri sunar.",
+        "ulke": "TR",
+        "barkodNo": "8694640",
+        "urunTip": "GIDA",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/erguven.jpg"
     }
 	
 ]
