@@ -4,11 +4,11 @@ name: Form branch temizliği
 # Elle çalıştırıldığında (Actions > Form branch temizliği > Run workflow),
 # açık PR'ı olmayan tüm katki/... branch'lerini toplu siler.
 #
-# Güvenlik: pull_request_target taban branch'teki (main) bu dosyayla çalışır ve
-# PR kodunu hiç indirmez/çalıştırmaz; yalnızca branch silme API çağrısı yapar.
+# Güvenlik: PR kodu hiç indirilmez/çalıştırılmaz; yalnızca branch silme API çağrısı yapılır.
+# pull_request_target kullanılmaz: GitHub herkese açık depolarda bu tetikleyiciyi varsayılan olarak engeller.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
   workflow_dispatch:
 
@@ -46,7 +46,7 @@ jobs:
             fi
           }
 
-          if [ "$OLAY" = "pull_request_target" ]; then
+          if [ "$OLAY" = "pull_request" ]; then
             case "$HEAD_REF" in katki/*) sil "$HEAD_REF" ;; esac
             exit 0
           fi
