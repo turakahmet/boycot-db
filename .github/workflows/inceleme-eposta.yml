@@ -1,0 +1,57 @@
+name: İnceleme raporu e-postası
+
+# Öneri inceleme betiği (kontrol.ps1) her raporu bu iş akışıyla e-posta olarak gönderir.
+# Yalnızca depoya yazma yetkisi olanlar başlatabilir.
+# Adresler ve Gmail uygulama şifresi oneri-eposta.yml ile aynı Actions secrets'tan gelir.
+#
+# Rapor metni güvenilmeyen içerik taşıyabilir: betiğe gömülmez, olay dosyasından okunur.
+# Böylece herkese açık çalışma günlüğüne de yazılmaz.
+
+on:
+  workflow_dispatch:
+    inputs:
+      konu:
+        description: E-posta konusu
+        required: true
+        type: string
+      metin:
+        description: Rapor metni
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: E-posta gönder
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, smtplib, sys
+          from email.message import EmailMessage
+
+          eksik = [k for k in ("MAIL_USER", "MAIL_PASSWORD", "MAIL_TO") if not os.environ.get(k)]
+          if eksik:
+              print("::error::Eksik secret: " + ", ".join(eksik))
+              sys.exit(1)
+
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+              girdi = json.load(f)["inputs"]
+
+          posta = EmailMessage()
+          posta["Subject"] = "Yerli Tüket: " + " ".join(girdi["konu"].split())[:150]
+          posta["From"] = os.environ["MAIL_USER"]
+          posta["To"] = os.environ["MAIL_TO"]
+          posta.set_content(girdi["metin"] + "\n")
+
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
+              smtp.login(os.environ["MAIL_USER"], os.environ["MAIL_PASSWORD"].replace(" ", ""))
+              smtp.send_message(posta)
+          print("E-posta gönderildi.")
+          PY
