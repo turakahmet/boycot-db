@@ -1,6 +1,6 @@
 name: Öneri e-postası
 
-# Form ya da uygulamadan gelen öneri PR'ı (katki/...) açılınca e-posta gönderir.
+# Öneri (katki/...) veya barkod bildirimi (barkod/...) PR'ı açılınca e-posta gönderir.
 # Adresler ve Gmail uygulama şifresi yalnızca Actions secrets'ta durur:
 #   MAIL_USER (gönderen Gmail adresi), MAIL_PASSWORD (uygulama şifresi), MAIL_TO (alıcı)
 # Elle çalıştırmak (Actions > Öneri e-postası > Run workflow) deneme postası gönderir.
@@ -20,7 +20,7 @@ jobs:
   gonder:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (startsWith(github.event.pull_request.head.ref, 'katki/') &&
+      ((startsWith(github.event.pull_request.head.ref, 'katki/') || startsWith(github.event.pull_request.head.ref, 'barkod/')) &&
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5

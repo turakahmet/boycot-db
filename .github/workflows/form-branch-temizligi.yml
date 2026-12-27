@@ -1,8 +1,8 @@
 name: Form branch temizliği
 
-# Kapanan (merge edilen veya reddedilen) form PR'larının katki/... branch'lerini siler.
+# Kapanan (merge edilen veya reddedilen) form PR'larının katki/... ve barkod/... branch'lerini siler.
 # Elle çalıştırıldığında (Actions > Form branch temizliği > Run workflow),
-# açık PR'ı olmayan tüm katki/... branch'lerini toplu siler.
+# açık PR'ı olmayan tüm katki/... ve barkod/... branch'lerini toplu siler.
 #
 # Güvenlik: PR kodu hiç indirilmez/çalıştırılmaz; yalnızca branch silme API çağrısı yapılır.
 # pull_request_target kullanılmaz: GitHub herkese açık depolarda bu tetikleyiciyi varsayılan olarak engeller.
@@ -24,7 +24,7 @@ jobs:
   temizle:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (startsWith(github.event.pull_request.head.ref, 'katki/') &&
+      ((startsWith(github.event.pull_request.head.ref, 'katki/') || startsWith(github.event.pull_request.head.ref, 'barkod/')) &&
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -47,12 +47,12 @@ jobs:
           }
 
           if [ "$OLAY" = "pull_request" ]; then
-            case "$HEAD_REF" in katki/*) sil "$HEAD_REF" ;; esac
+            case "$HEAD_REF" in katki/*|barkod/*) sil "$HEAD_REF" ;; esac
             exit 0
           fi
 
-          # Elle çalıştırma: açık PR'ı olmayan tüm katki/ branch'leri
-          gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[].name' | grep '^katki/' | while read -r b; do
+          # Elle çalıştırma: açık PR'ı olmayan tüm katki/ ve barkod/ branch'leri
+          gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[].name' | grep -E '^(katki|barkod)/' | while read -r b; do
             acik=$(gh api "repos/$REPO/pulls?state=open&head=$OWNER:$b" --jq 'length')
             if [ "$acik" = "0" ]; then
               sil "$b"
