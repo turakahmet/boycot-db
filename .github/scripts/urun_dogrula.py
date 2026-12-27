@@ -6,6 +6,7 @@ Kullanım:
   python3 .github/scripts/urun_dogrula.py                      # yalnızca dosyanın kendisini kontrol eder
   python3 .github/scripts/urun_dogrula.py --base <sha|branch>  # PR: değişen kayıt ve görselleri de kontrol eder
   python3 .github/scripts/urun_dogrula.py --base main --head-ref katki/xxx  # form PR'ı kuralları
+  python3 .github/scripts/urun_dogrula.py --base main --head-ref barkod/xxx # barkod bildirimi kuralları
 
 Bağımlılık yok, yalnızca Python 3 standart kütüphanesi.
 """
@@ -29,6 +30,7 @@ LOGO_RE = re.compile(r"^https://raw\.githubusercontent\.com/[^/]+/[^/]+/refs/hea
 MAX_IMG_BYTES = 300 * 1024
 ONEK_UZUNLUKLARI = {7, 9}  # firma kodu: 7 hane, çakışmada 9 hane
 FORM_BRANCH_PREFIX = "katki/"
+BARKOD_BRANCH_PREFIX = "barkod/"
 
 hatalar, uyarilar = [], []
 
@@ -135,6 +137,29 @@ def onek_kontrol(taban, veri):
                 hata(f"{etiket}: {ad2!r} ürününün {o2} kodunu kapsıyor; 9 haneli kod kullanılmalı")
 
 
+def barkod_disinda_ayni(a, b):
+    return {k: v for k, v in a.items() if k != "barkodNo"} == {k: v for k, v in b.items() if k != "barkodNo"}
+
+
+def barkod_pr_kontrol(taban, veri, degisen):
+    """Uygulamadan gelen barkod bildirimi: tek bir mevcut kayda yalnızca yeni firma kodu eklenebilir."""
+    for satir in degisen:
+        _, *yollar = satir.split("\t")
+        for yol in yollar:
+            if yol != JSON_PATH:
+                hata(f"Barkod PR'ı yalnızca {JSON_PATH} değiştirebilir: {yol}")
+    if len(veri) != len(taban):
+        hata("Barkod PR'ı ürün ekleyemez veya silemez")
+        return
+    farkli = [(t, v) for t, v in zip(taban, veri) if t != v]
+    if len(farkli) != 1:
+        hata(f"Barkod PR'ı tam olarak bir ürünü değiştirmeli (değişen: {len(farkli)})")
+    for t, v in farkli:
+        eski, yeni = onekler(t), onekler(v)
+        if not barkod_disinda_ayni(t, v) or len(yeni) <= len(eski) or yeni[:len(eski)] != eski:
+            hata(f"Barkod PR'ı {t.get('urunAdi')!r} ürününde yalnızca barkodNo'nun sonuna kod ekleyebilir")
+
+
 def gorsel_kontrol(yol):
     if not re.fullmatch(r"b_img/[a-z0-9]+\.jpg", yol):
         hata(f"{yol}: görsel adı yalnızca küçük harf/rakam içermeli ve .jpg ile bitmeli")
@@ -184,8 +209,12 @@ def main():
 
     yeni = [(i, u) for i, u in enumerate(veri)
             if isinstance(u, dict) and json.dumps(u, sort_keys=True, ensure_ascii=False) not in taban_set]
+    taban_ada = {u.get("urunAdi"): u for u in taban if isinstance(u, dict)}
     for i, u in yeni:
-        yeni_kayit_kontrol(i, u)
+        # Yalnızca barkodu değişen kayıtta logo yeniden denetlenmez (bazı eski logo adları kurala uymuyor).
+        eski = taban_ada.get(u.get("urunAdi"))
+        if eski is None or not barkod_disinda_ayni(eski, u):
+            yeni_kayit_kontrol(i, u)
 
     degisen = [l for l in git("diff", "--name-status", f"{args.base}...HEAD").splitlines() if l.strip()]
     for satir in degisen:
@@ -206,6 +235,9 @@ def main():
         mevcut = [json.dumps(u, sort_keys=True, ensure_ascii=False) for u in veri[:len(taban_kayitlar)]]
         if mevcut != taban_kayitlar:
             hata("Form PR'ı mevcut ürünleri değiştiremez veya silemez, yalnızca sona ekleme yapabilir")
+
+    if args.head_ref.startswith(BARKOD_BRANCH_PREFIX):
+        barkod_pr_kontrol(taban, veri, degisen)
 
     onek_kontrol(taban, veri)
 

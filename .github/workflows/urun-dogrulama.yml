@@ -45,8 +45,9 @@ jobs:
         env:
           HEAD_REF: ${{ github.head_ref }}
         run: |
-          BASE_SHA=""
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then BASE_SHA=$(git rev-parse HEAD^1); fi
+          # PR'da taban main'dir; main'e push'ta bir önceki commit'tir. Böylece ayrı ayrı geçen iki PR
+          # birleşince oluşan firma kodu çakışması da yakalanır.
+          BASE_SHA=$(git rev-parse --verify -q HEAD^1 || true)
           if [ -n "$BASE_SHA" ]; then
             python3 -I "$RUNNER_TEMP/urun_dogrula.py" --base "$BASE_SHA" --head-ref "$HEAD_REF"
           else
