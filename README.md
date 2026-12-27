@@ -34,6 +34,15 @@ Katkıcı paketteki **13 haneli barkodun tamamını** girer (kontrol hanesi doğ
 - **Uygulama tarafı:** Bu yapının doğru çalışması için uygulamanın okutulan barkoda **en uzun eşleşen kodu** seçmesi gerekir (önce 9 hane, yoksa 7 hane).
 - Kurallar `public/barkod.js` dosyasındadır. Form ve Worker aynı dosyayı kullanır.
 
+## Barkod bildirimi (uygulama)
+
+Uygulamada bir barkod "listede yok" çıkar ama ürünün markası listedeyse, kullanıcı markayı seçip barkodu bildirir
+(`POST /api/barkod`, alanlar: `marka`, `barkod`, `turnstileToken`). Her bildirim `barkod/<firma kodu>-<marka>`
+dalında, o markanın `barkodNo` alanına tek kod ekleyen bir PR olur. **Barkodun gerçekten o markaya ait olduğunu
+kontrol edip** birleştirin; kapatılan bildirim aynı kodla tekrar açılmaz. Aynı marka veya aynı kod için bekleyen
+bir PR varken yenisi alınmaz; en fazla 30 bildirim bekler. 2, 02, 04 ile başlayan mağaza içi barkodlar reddedilir.
+
+Yayın sırası: önce `main`'deki doğrulayıcı ve iş akışları, sonra bu Worker, en son uygulama.
 ## Dosyalar
 
 | Dosya | Görev |
@@ -43,6 +52,7 @@ Katkıcı paketteki **13 haneli barkodun tamamını** girer (kontrol hanesi doğ
 | `public/durum-ui.js` | Gönderimlerim, durum sorgusu, durum linki |
 | `src/index.js` | Worker: doğrulama, commit, PR açma, durum sorgusu |
 | `src/durum.js` | Takip kodu, PR meta verisi, durum hesaplama, ad eşleştirme |
+| `src/bildirim.js` | Barkod bildirimi (`/api/barkod`) |
 | `wrangler.jsonc` | Cloudflare ayarları (gizli anahtar içermez) |
 
 Doğrulama Action'ı (`.github/workflows/urun-dogrulama.yml` ve `.github/scripts/urun_dogrula.py`) `main` branch'inde olmalıdır, çünkü GitHub PR kontrollerini taban branch'teki iş akışından çalıştırır.

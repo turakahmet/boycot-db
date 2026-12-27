@@ -4,6 +4,7 @@
  * Form sayfası (public/) statik olarak sunulur.
  * POST /api/submit: Turnstile doğrular, ürünleri kontrol eder, yeni bir branch'e
  * tek commit atar (all-products.json + b_img/*.jpg) ve PR açar.
+ * POST /api/barkod: listede olan bir markanın tanınmayan barkodu için PR açar (bkz. bildirim.js).
  *
  * Gizli değişkenler (koda YAZILMAZ, `wrangler secret put` ile girilir):
  *   GITHUB_TOKEN          - yalnızca bu repoya Contents RW + Pull requests RW yetkili fine-grained token
@@ -15,6 +16,7 @@
 
 import { yeniKod, kodNormal, kodGoster, metaYaz, durumIndeksi, kodDurumu, adDurumu, indeksSifirla } from './durum.js';
 import { barkodlariAyikla, ean13Gecerli, gonderimKararlari, MAX_BARKOD } from '../public/barkod.js';
+import { barkodBildir, BildirimHatasi } from './bildirim.js';
 
 export const LIMITS = {
   MAX_PRODUCTS: 10,          // tek gönderimde en fazla ürün
@@ -329,6 +331,22 @@ export async function handleSubmit(request, env, ctx) {
   return { count: items.length, kod, urunler: items.map((it) => it.urunAdi) };
 }
 
+export async function handleBarkod(request, env, ctx) {
+  if (Number(request.headers.get('content-length') || 0) > 8 * 1024) throw new UserError('Geçersiz istek.');
+  let payload;
+  try { payload = await request.json(); } catch { throw new UserError('Geçersiz istek.'); }
+  if (!(await verifyTurnstile(payload?.turnstileToken, request.headers.get('CF-Connecting-IP'), env)))
+    throw new UserError('Robot doğrulaması başarısız. Tekrar deneyin.');
+
+  const { prUrl, ...sonuc } = await barkodBildir(payload, env, gh(env), { jsonPath: JSON_PATH, slugify });
+  if (prUrl) {
+    console.log('Barkod PR açıldı', prUrl);
+    const bildirim = telegramGonder(env, `🔖 Barkod bildirimi: ${sonuc.marka}\n\nİncele: ${prUrl}`);
+    if (ctx && ctx.waitUntil) ctx.waitUntil(bildirim); else await bildirim;
+  }
+  return sonuc;
+}
+
 async function handleDurum(url, env) {
   const api = gh(env);
   const idx = await durumIndeksi(env, api, normName, { jsonPath: JSON_PATH, imgDir: IMG_DIR, branchPrefix: BRANCH_PREFIX });
@@ -366,12 +384,16 @@ export function telegramMetni(items, prUrl) {
 }
 
 async function telegramBildir(env, items, prUrl) {
+  await telegramGonder(env, telegramMetni(items, prUrl));
+}
+
+async function telegramGonder(env, metin) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
   try {
     const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: telegramMetni(items, prUrl), disable_web_page_preview: true }),
+      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: metin, disable_web_page_preview: true }),
     });
     if (!res.ok) console.warn('Telegram bildirimi gönderilemedi', res.status, (await res.text()).slice(0, 200));
   } catch (e) {
@@ -401,16 +423,17 @@ export default {
       });
     }
 
-    if (url.pathname === '/api/submit') {
+    const post = { '/api/submit': handleSubmit, '/api/barkod': handleBarkod }[url.pathname];
+    if (post) {
       if (request.method !== 'POST') return json({ error: 'Yalnızca POST' }, 405);
       const origin = request.headers.get('Origin');
       if (origin && origin !== url.origin) return json({ error: 'İzin verilmeyen kaynak' }, 403);
       if (!(request.headers.get('Content-Type') || '').includes('application/json'))
         return json({ error: 'Geçersiz istek' }, 415);
       try {
-        return json({ ok: true, ...(await handleSubmit(request, env, ctx)) });
+        return json({ ok: true, ...(await post(request, env, ctx)) });
       } catch (e) {
-        if (e instanceof UserError) return json({ error: e.message }, 400);
+        if (e instanceof UserError || e instanceof BildirimHatasi) return json({ error: e.message }, 400);
         console.error(e); // Cloudflare loglarında görünür; kullanıcıya ayrıntı verilmez
         return json({ error: 'Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.' }, 500);
       }
