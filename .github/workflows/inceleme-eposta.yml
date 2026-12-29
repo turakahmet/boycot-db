@@ -1,6 +1,6 @@
 name: İnceleme raporu e-postası
 
-# Öneri inceleme betiği (kontrol.ps1) her raporu bu iş akışıyla e-posta olarak gönderir.
+# Öneri inceleme betiği (posta-gonder.ps1) her raporu bu iş akışıyla e-posta olarak gönderir.
 # Yalnızca depoya yazma yetkisi olanlar başlatabilir.
 # Adresler ve Gmail uygulama şifresi oneri-eposta.yml ile aynı Actions secrets'tan gelir.
 #
@@ -15,8 +15,16 @@ on:
         required: true
         type: string
       metin:
-        description: Rapor metni
+        description: Rapor metni (düz)
         required: true
+        type: string
+      html:
+        description: Rapor (HTML)
+        required: false
+        type: string
+      gorseller:
+        description: 'JSON: [{"ad": "eski", "veri": "<base64 JPEG>"}]; HTML içinde cid:<ad> ile gösterilir'
+        required: false
         type: string
 
 permissions: {}
@@ -33,7 +41,7 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: |
           python3 -I - <<'PY'
-          import json, os, smtplib, sys
+          import base64, json, os, smtplib, sys
           from email.message import EmailMessage
 
           eksik = [k for k in ("MAIL_USER", "MAIL_PASSWORD", "MAIL_TO") if not os.environ.get(k)]
@@ -49,6 +57,13 @@ jobs:
           posta["From"] = os.environ["MAIL_USER"]
           posta["To"] = os.environ["MAIL_TO"]
           posta.set_content(girdi["metin"] + "\n")
+
+          if girdi.get("html"):
+              posta.add_alternative(girdi["html"], subtype="html")
+              govde = posta.get_payload()[1]
+              for g in json.loads(girdi.get("gorseller") or "[]"):
+                  govde.add_related(base64.b64decode(g["veri"]), "image", "jpeg",
+                                    cid="<" + g["ad"] + ">", disposition="inline", filename=g["ad"] + ".jpg")
 
           with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
               smtp.login(os.environ["MAIL_USER"], os.environ["MAIL_PASSWORD"].replace(" ", ""))
