@@ -136,12 +136,12 @@
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/kristal.jpg"
     },
     {
-        "urunAdi": "Tarım Kredi Kooperatif Market",
-        "urunAciklamasi": "Tarım Kredi Market, Türkiye Tarım Kredi Kooperatiflerinin bir iştiraki olarak faaliyet göstermektedir. Çiftçilerden aldığı tarım ürünlerini işleyerek, yerli, kaliteli ve sağlıklı gıda ürünlerini tüketiciyle buluşturuyor. Manav reyonlarında her hafta sonu taze meyve ve sebzeleri halkla buluşturan bu market, çeşitli markaların ürünlerini sunmaktadır. Genel merkezi Ankara'da bulunan Tarım Kredi Market, çiftçilerin emeğini değerlendirmeyi amaçlayan bir iş modeliyle faaliyet göstermektedir. Bünyesinde kendi ve iştirak firmaların Tarım kredi bilrik, TKK Elit, TK Anadolu, Tarım Kredi Süt (TKS), TK et, TK yağ, TARSÜT, (Tarım kredi)TK markalarınıda barındırmaktır. ",
+        "urunAdi": "Tarım Kredi",
+        "urunAciklamasi": "Tarım Kredi, çiftçilerin ortak olduğu Türkiye Tarım Kredi Kooperatifleri'nin markasıdır. Kooperatif ortaklarının ürünlerinden elde edilen süt, et ve yağ gibi gıda ürünlerini Tarım Kredi adı altında sunar.",
         "ulke": "TR",
         "barkodNo": "8682615 868174914 8683204",
         "urunTip": "GIDA",
-        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/tkkmarket.jpg"
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/tarimkredi.jpg"
     },
     {
         "urunAdi": "Akyudum",
@@ -2710,6 +2710,14 @@
         "barkodNo": "8697911",
         "urunTip": "GIDA",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/yore.jpg"
+    },
+    {
+        "urunAdi": "Togg",
+        "urunAciklamasi": "Togg (Türkiye'nin Otomobili Girişim Grubu), 2018'de kurulan ve Bursa Gemlik'teki tesisinde elektrikli otomobil üreten yerli markadır. Ortakları Türkiye Varlık Fonu, Turkcell, BMC ve TOBB'dur.",
+        "ulke": "TR",
+        "barkodNo": "",
+        "urunTip": "TEKNOLOJI",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/togg.jpg"
     }
 	
 ]
