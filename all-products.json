@@ -2718,6 +2718,14 @@
         "barkodNo": "",
         "urunTip": "TEKNOLOJI",
         "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/togg.jpg"
+    },
+    {
+        "urunAdi": "Freşa",
+        "urunAciklamasi": "Freşa, İçecek kategorisinde önerilen bir markadır.",
+        "ulke": "TR",
+        "barkodNo": "8693855",
+        "urunTip": "ICECEK",
+        "urunLogo": "https://raw.githubusercontent.com/turakahmet/boycot-db/refs/heads/main/b_img/fresa.jpg"
     }
 	
 ]
